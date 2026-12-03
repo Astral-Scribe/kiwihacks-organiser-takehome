@@ -23,8 +23,7 @@ Needs only **Python 3.8+**. There is nothing to install: no packages, no databas
 
 ```
 python3 server.py                          # open http://localhost:25568 
-EVENT_DATE=2026-12-05 python3 server.py    # judge ages on the event day (default: today)
-PORT=9000 HOST=0.0.0.0 python3 server.py   # let other devices on the same wifi connect
+EVENT_DATE=2026-12-05 python3 server.py    # judge ages on the event day (default: today, or can be set with the environment variable)
 python3 test_server.py                     # 12 server tests
 ```
 
