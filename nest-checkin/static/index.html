@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nest · Check-in</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="ci-offline">Can't reach the server. Showing last known data. Check-in is paused until reconnected.</div>
+
+  <header>
+    <div class="ci-top">
+      <img class="ci-logo" src="/static/img/logo.png" alt="" onerror="this.remove()">
+      <h1>Nest check-in</h1>
+      <div class="ci-count">
+        <span id="ci-checked">–</span> <small>checked in of</small>
+        <span id="ci-registered">–</span> <small>registered</small>
+      </div>
+      <input id="ci-staff" class="ci-staff" placeholder="Your name" aria-label="Your name (staff)" maxlength="60">
+    </div>
+    <div class="ci-bar"><i id="ci-fill"></i></div>
+  </header>
+
+  <main>
+    <input id="ci-search" type="search" placeholder="Search by name…" autocomplete="off" autofocus aria-label="Search attendees by name">
+    <div id="ci-tabs"></div>
+    <div id="ci-banners"></div>
+    <div id="ci-list" aria-live="polite"></div>
+    <p class="ci-footer"><button class="ci-link" id="ci-log-button">Recent activity</button></p>
+  </main>
+
+  <div id="ci-toast"></div>
+  <dialog id="ci-dialog"></dialog>
+  <dialog id="ci-log-dialog">
+    <h2>Recent activity</h2>
+    <ul id="ci-log"></ul>
+    <div class="ci-dialog-buttons"><button id="ci-log-close">Close</button></div>
+  </dialog>
+
+  <script src="/static/checkin.js"></script>
+</body>
+</html>

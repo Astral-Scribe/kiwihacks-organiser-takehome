@@ -1,0 +1,507 @@
+:root {
+  /* kiwihacks brand palette (from the branding sheet) */
+  --sand: #e4d6c8;
+  --leaf: #76b070;
+  --mist: #eae6e2;
+  --tan: #a38c73;
+  --sky: #64d6ff;
+  --green: #2a8950;        
+
+  /* surfaces */
+  --page: var(--mist);      /* warm page background */
+  --surface: #ffffff;       /* header, rows, dialogs */
+  --surface-soft: #ebf3ea;  /* active pill, avatar, soft green fill */
+  --notice: #d9ded1;        /* info banner */
+  --border: #c6cabe;
+  --border-strong: #a5b49f;
+
+  /* greens */
+  --ink: #132f1e;           /* headings, dark cards, primary buttons */
+  --brand: #2e522b;         /* nav text, links, outline buttons */
+  --brand-light: var(--leaf); /* accent stripe, focus rings */
+  --mint: #33d6a6;          /* progress bar, highlights on dark */
+  --deep: #1c3a26;          /* footer-dark surface */
+
+  /* text */
+  --text: #132f1e;
+  --muted: #526158;         /* secondary text on light */
+  --on-dark: #ffffff;
+  --on-dark-muted: #a1aca5;
+
+  /* status colours */
+  --ok: #2e522b;
+  --ok-bg: #ebf3ea;
+  --warn: #7a4e00;
+  --warn-bg: #f7ecd2;
+  --bad: #a3262a;
+  --bad-bg: #f8e3e1;
+
+  /* overlays */
+  --backdrop: rgb(19 47 30 / 55%);
+  --shadow: rgb(19 47 30 / 12%);
+
+  /* shape and type */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --font: "ABeeZee", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* body */
+  --font-display: "Marykate", var(--font);                                      /* headings, counts */
+  --font-ui: "Code Pro", var(--font);                                           /* buttons, tabs, badges */
+}
+
+/* brand fonts */
+@font-face {
+  font-family: "ABeeZee";
+  font-display: swap;
+  src: local("ABeeZee"), local("ABeeZee Regular"),
+    url("/static/fonts/ABeeZee.woff2") format("woff2"),
+    url("/static/fonts/ABeeZee.ttf") format("truetype"),
+    url("/static/fonts/ABeeZee.otf") format("opentype");
+}
+@font-face {
+  font-family: "Marykate";
+  font-display: swap;
+  src: local("Marykate"),
+    url("/static/fonts/Marykate.woff2") format("woff2"),
+    url("/static/fonts/Marykate.ttf") format("truetype"),
+    url("/static/fonts/Marykate.otf") format("opentype");
+}
+@font-face {
+  font-family: "Code Pro";
+  font-weight: 400;
+  font-display: swap;
+  src: local("Code Pro"), local("CodePro-Regular"),
+    url("/static/fonts/CodePro.woff2") format("woff2"),
+    url("/static/fonts/CodePro.ttf") format("truetype"),
+    url("/static/fonts/CodePro.otf") format("opentype");
+}
+@font-face {
+  font-family: "Code Pro";
+  font-weight: 700;
+  font-display: swap;
+  src: local("Code Pro Bold"), local("CodePro-Bold"),
+    url("/static/fonts/CodePro-Bold.woff2") format("woff2"),
+    url("/static/fonts/CodePro-Bold.ttf") format("truetype"),
+    url("/static/fonts/CodePro-Bold.otf") format("opentype");
+}
+
+/* base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font: 16px/1.4 var(--font);
+  background-color: var(--page);
+  color: var(--text);
+  min-height: 100vh;
+}
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 16px 80px;
+}
+
+/* buttons that look like plain text links */
+.ci-link {
+  all: unset;
+  cursor: pointer;
+  color: var(--brand);
+  font-size: 14px;
+  text-decoration: underline;
+  &:hover {
+    color: var(--ink);
+  }
+}
+
+/* header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+
+  .ci-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .ci-logo {
+    height: 38px;
+    width: auto;
+  }
+  h1 {
+    flex: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .ci-count {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    small {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+  }
+  .ci-staff {
+    width: 150px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+    color: var(--brand);
+    font: inherit;
+    font-size: 14px;
+    &::placeholder {
+      color: var(--muted);
+    }
+    &:focus {
+      outline: 2px solid var(--brand-light);
+      outline-offset: 1px;
+    }
+  }
+  .ci-bar {
+    max-width: 900px;
+    height: 6px;
+    margin: 8px auto 0;
+    border-radius: 3px;
+    background-color: var(--surface-soft);
+    overflow: hidden;
+    i {
+      display: block;
+      height: 100%;
+      background-color: var(--mint);
+      transition: width 0.3s;
+    }
+  }
+}
+
+/* shown when the server cant be reached */
+#ci-offline {
+  display: none;
+  padding: 6px;
+  background-color: var(--bad);
+  color: var(--on-dark);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* search and filters */
+#ci-search {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+  &::placeholder {
+    color: var(--muted);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--surface-soft);
+  }
+}
+
+#ci-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+
+  /* same look as the nest top-nav pills */
+  .ci-tab {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--brand);
+    font: inherit;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    cursor: pointer;
+    &:hover {
+      background-color: var(--surface);
+    }
+    &.active {
+      background-color: var(--surface-soft);
+      font-weight: 600;
+    }
+    .ci-tab-count {
+      margin-left: 6px;
+      opacity: 0.7;
+    }
+  }
+}
+
+/* warning banners */
+.ci-banner {
+  margin: 8px 0;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+
+  &.bad {
+    background-color: var(--bad-bg);
+    border: 1px solid var(--bad);
+    color: var(--bad);
+  }
+  &.warn {
+    background-color: var(--warn-bg);
+    border: 1px solid var(--warn);
+    color: var(--warn);
+  }
+  button {
+    all: unset;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+/* attendee rows */
+.ci-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  box-shadow: 0 1px 3px var(--shadow);
+
+  /* checked in without a required consent form */
+  &.flag {
+    border-color: var(--bad);
+    box-shadow: 0 0 0 1px var(--bad) inset;
+  }
+  /* flashes after a conflict with another staff member */
+  &.pulse {
+    animation: pulse 1.2s;
+  }
+
+  .ci-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .ci-name {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .ci-meta {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .ci-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .ci-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+}
+@keyframes pulse {
+  from {
+    background-color: var(--warn-bg);
+  }
+}
+
+.ci-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+
+  &.ok {
+    background-color: var(--ok-bg);
+    color: var(--ok);
+  }
+  &.warn {
+    background-color: var(--warn-bg);
+    color: var(--warn);
+  }
+  &.bad {
+    background-color: var(--bad-bg);
+    color: var(--bad);
+  }
+}
+
+/* check in / out button */
+.ci-action {
+  min-width: 116px;
+  padding: 12px 16px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background-color: var(--ink);
+  color: var(--on-dark);
+  font: inherit;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    background-color: var(--brand);
+    border-color: var(--brand);
+  }
+  /* outline style, like the nest profile button */
+  &.out {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--brand);
+    &:hover:not(:disabled) {
+      background-color: var(--surface-soft);
+      border-color: var(--brand);
+    }
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+}
+
+.ci-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* toasts */
+#ci-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  gap: 14px;
+  max-width: 92vw;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--ink);
+  color: var(--on-dark);
+  box-shadow: 0 6px 20px var(--shadow);
+  transform: translateX(-50%);
+
+  &.error {
+    background-color: var(--bad);
+  }
+  button {
+    all: unset;
+    cursor: pointer;
+    color: var(--mint);
+    font-weight: 700;
+  }
+  &.error button {
+    color: var(--on-dark);
+    text-decoration: underline;
+  }
+}
+
+/* dialogs */
+dialog {
+  width: 92vw;
+  max-width: 440px;
+  padding: 24px;
+  border: none;
+  border-top: 6px solid var(--leaf);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  color: var(--text);
+
+  &::backdrop {
+    background-color: var(--backdrop);
+  }
+  h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  p {
+    margin: 6px 0;
+  }
+}
+
+.ci-dialog-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+
+  button {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--brand);
+    font: inherit;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    cursor: pointer;
+    &:hover {
+      background-color: var(--surface-soft);
+    }
+  }
+  .primary {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-dark);
+    &:hover {
+      background-color: var(--brand);
+    }
+  }
+  .danger {
+    border-color: var(--bad);
+    color: var(--bad);
+    &:hover {
+      background-color: var(--bad-bg);
+    }
+  }
+}
+
+.ci-footer {
+  text-align: center;
+}
+
+#ci-log {
+  padding-left: 18px;
+}
+
+#ci-log li {
+  margin: 4px 0;
+  font-size: 13px;
+}
